@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Food Finder BD — ঢাকার স্ট্রিট ফুড</title>
+<meta name="description" content="Find Dhaka's most-loved street food — fuchka, chotpoti, biryani, kebab and more. Real spots, real photos, real prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff6e9; --paper:#fffdf7; --ink:#2b1a12; --muted:#7a5c4a;
+  --chili:#b42318; --chili-dark:#8f1b12; --amber:#f59e0b; --leaf:#2f7d32;
+  --card:#ffffff; --line:#f0dcc0; --shadow:0 10px 30px rgba(120,60,10,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(600px 300px at 15% -5%,rgba(245,158,11,.20),transparent 60%),
+             radial-gradient(500px 260px at 90% 0%,rgba(180,35,24,.12),transparent 60%);}
+header,main,footer{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 4px;flex-wrap:wrap}
+.logo{font-family:"Fraunces",Georgia,serif;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.5px}
+.logo span{color:var(--chili)}
+.logo small{display:block;font-family:"Hind Siliguri",sans-serif;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.lang-toggle{display:flex;border:2px solid var(--chili);border-radius:999px;overflow:hidden;background:#fff}
+.lang-toggle button{border:0;background:transparent;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--chili)}
+.lang-toggle button.active{background:var(--chili);color:#fff}
+.hero{padding:22px 0 8px;text-align:center}
+.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:900}
+.hero h1 em{color:var(--chili);font-style:normal}
+.hero p{color:var(--muted);max-width:640px;margin:10px auto 0;font-size:17px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(120,60,10,.06)}
+.stat b{color:var(--chili)}
+.controls{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:16px;margin:20px 0 8px;display:flex;flex-direction:column;gap:12px;position:sticky;top:10px;z-index:5}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-row input[type=search]{flex:1;min-width:220px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+.search-row input[type=search]:focus{outline:3px solid rgba(245,158,11,.45);border-color:var(--amber)}
+select{padding:11px 12px;border:2px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--amber)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.fav-chip.active{background:var(--chili);border-color:var(--chili)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sortbox{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
+.count{font-weight:700;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  animation:pop .45s ease both;transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(120,60,10,.20)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.photo{position:relative;height:210px;overflow:hidden;background:#f3e2c8}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .photo img{transform:scale(1.06)}
+.price-badge{position:absolute;left:12px;bottom:12px;background:rgba(43,26,18,.92);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.dish-badge{position:absolute;right:12px;top:12px;background:var(--amber);color:#2b1a12;padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.fav-btn{position:absolute;right:12px;bottom:10px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);line-height:1}
+.fav-btn[aria-pressed="true"]{background:var(--chili);color:#fff}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font-family:"Fraunces",Georgia,serif;font-size:21px;line-height:1.2}
+.area{color:var(--muted);font-size:14px;font-weight:600}
+.area::before{content:"📍 "}
+.rating-row{display:flex;align-items:center;gap:8px;font-size:14px}
+.stars{color:var(--amber);letter-spacing:1px;font-size:16px}
+.rating-row b{font-size:15px}
+.desc{color:#4c3a2e;font-size:15px;flex:1}
+.meta{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:6px}
+.btn{flex:1;text-align:center;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid var(--chili)}
+.btn-map{background:var(--chili);color:#fff}
+.btn-map:hover{background:var(--chili-dark)}
+.btn-share{background:#fff;color:var(--chili)}
+.empty{display:none;text-align:center;padding:48px 16px;color:var(--muted)}
+.empty.show{display:block}
+.empty .big{font-size:44px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:26px}
+footer a{color:var(--chili)}
+@media(max-width:560px){.photo{height:190px}.controls{position:static}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="topbar">
+    <div class="logo">Street Food <span>Finder</span> <small>ঢাকা • Dhaka, Bangladesh</small></div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btn-en" class="active" type="button">English</button>
+      <button id="btn-bn" type="button">বাংলা</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 data-en="Dhaka's best street food, <em>on one plate.</em>" data-bn="ঢাকার সেরা স্ট্রিট ফুড, <em>এক প্লেটে।</em>">Dhaka's best street food, <em>on one plate.</em></h1>
+    <p data-en="Fuchka carts from 1960, biryani houses from 1939, lakeside chotpoti and late-night kebabs — real spots, real photos, honest prices." data-bn="১৯৬০ সালের ফুচকার দোকান, ১৯৩৯ সালের বিরিয়ানি, লেকের ধারের চটপটি আর রাতের কাবাব — আসল জায়গা, আসল ছবি, সত্যিকারের দাম।">Fuchka carts from 1960, biryani houses from 1939, lakeside chotpoti and late-night kebabs — real spots, real photos, honest prices.</p>
+    <div class="stats">
+      <span class="stat"><b id="stat-spots">12</b> <span data-en="spots" data-bn="টি জায়গা">spots</span></span>
+      <span class="stat"><b>7</b> <span data-en="areas" data-bn="টি এলাকা">areas</span></span>
+      <span class="stat"><span data-en="From" data-bn="শুরু মাত্র">From</span> <b>৳30</b></span>
+      <span class="stat">★ <b>4.7</b> <span data-en="avg. rating" data-bn="গড় রেটিং">avg. rating</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Filters">
+    <div class="search-row">
+      <input type="search" id="search" data-en-ph="Search food or place — try “fuchka”, “biryani”, “Old Dhaka”…" data-bn-ph="খাবার বা জায়গা খুঁজুন — “ফুচকা”, “বিরিয়ানি”, “পুরান ঢাকা”…" placeholder="Search food or place — try “fuchka”, “biryani”, “Old Dhaka”…" aria-label="Search">
+      <select id="sort" aria-label="Sort">
+        <option value="rating" data-en="Top rated" data-bn="সেরা রেটিং">Top rated</option>
+        <option value="price-asc" data-en="Price: low to high" data-bn="দাম: কম থেকে বেশি">Price: low to high</option>
+        <option value="price-desc" data-en="Price: high to low" data-bn="দাম: বেশি থেকে কম">Price: high to low</option>
+        <option value="name" data-en="Name A–Z" data-bn="নাম A–Z">Name A–Z</option>
+      </select>
+    </div>
+    <div class="chips" id="area-chips" role="group" aria-label="Area"></div>
+    <div class="row2">
+      <div class="chips" id="price-chips" role="group" aria-label="Price"></div>
+      <div class="sortbox">
+        <button class="chip fav-chip" id="fav-only" type="button" aria-pressed="false">♥ <span data-en="Favourites only" data-bn="শুধু প্রিয়">Favourites only</span></button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty">
+    <div class="big">🍽️</div>
+    <h2 data-en="Nothing matched that craving." data-bn="এই খোঁজে কিছু মিলল না।">Nothing matched that craving.</h2>
+    <p data-en="Try a different area, price or search word — or clear the favourites filter." data-bn="অন্য এলাকা, দাম বা শব্দ দিয়ে আবার খুঁজুন — অথবা প্রিয় ফিল্টারটি বন্ধ করুন।">Try a different area, price or search word — or clear the favourites filter.</p>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p data-en="Prices and ratings are indicative (checked Nov 2026) — street prices change, so confirm at the stall. Spot names and areas were verified from The Business Standard, Wikipedia and Dhaka food guides." data-bn="দাম ও রেটিং আনুমানিক (নভেম্বর ২০২৬-এ যাচাই করা) — রাস্তার দাম বদলায়, তাই দোকানে গিয়ে নিশ্চিত করুন। জায়গার নাম ও এলাকা The Business Standard, Wikipedia ও ঢাকার ফুড গাইড থেকে যাচাই করা।">Prices and ratings are indicative (checked Nov 2026) — street prices change, so confirm at the stall. Spot names and areas were verified from The Business Standard, Wikipedia and Dhaka food guides.</p>
+  <p><span data-en="Photos: freely licensed (CC BY / CC BY-SA / CC0) via Openverse &amp; Wikimedia Commons — see README for credits." data-bn="ছবি: মুক্ত লাইসেন্স (CC BY / CC BY-SA / CC0), Openverse ও Wikimedia Commons থেকে — কৃতিত্ব README-তে।">Photos: freely licensed (CC BY / CC BY-SA / CC0) via Openverse &amp; Wikimedia Commons — see README for credits.</span><br>
+  <span data-en="Built by" data-bn="তৈরি করেছেন">Built by</span> <a href="https://github.com/nafiz-xd">nafiz-xd</a> • <span data-en="Dhaka street food, no server needed — favourites live in your browser." data-bn="ঢাকার স্ট্রিট ফুড, সার্ভার ছাড়াই চলে — প্রিয় তালিকা আপনার ব্রাউজারে থাকে।">Dhaka street food, no server needed — favourites live in your browser.</span></p>
+</footer>
+
+<script>
+const SPOTS=[
+ {id:"mama",name:"Mama Fuchka",bn:"মামা ফুচকা",dish:"Fuchka",dishBn:"ফুচকা",area:"Mohammadpur",areaBn:"মোহাম্মদপুর",addr:"Lalmatia Arat, Mohammadpur",price:50,rating:4.8,img:"assets/fuchka.jpg",since:1984,desc:"Dhaka's most-loved fuchka cart since 1984 — crisp shells, potato-chickpea filling, sharp tamarind water. Also chotpoti & doi fuchka.",descBn:"১৯৮৪ সাল থেকে ঢাকার সবচেয়ে প্রিয় ফুচকার দোকান — মুচমুচে ফুচকা, আলু-ছোলার পুর, ঝাল তেঁতুলের পানি। চটপটি ও দই ফুচকাও আছে।"},
+ {id:"jummon",name:"Jummon Fuchka",bn:"জুম্মন ফুচকা",dish:"Fuchka",dishBn:"ফুচকা",area:"Old Dhaka",areaBn:"পুরান ঢাকা",addr:"Abul Khairat Rd, Armanitola",price:50,rating:4.7,img:"assets/fuchka2.jpg",since:1960,desc:"Serving Armanitola since 1960 — homemade fuchka, chotpoti and egg chop with tamarind and curd. A student favourite for generations.",descBn:"১৯৬০ সাল থেকে আরমানিটোলায় — ঘরে বানানো ফুচকা, চটপটি আর ডিমের চপ, তেঁতুল ও দই দিয়ে। প্রজন্মের পর প্রজন্ম ধরে শিক্ষার্থীদের প্রিয়।"},
+ {id:"paanipuri",name:"Paanipuri",bn:"পানিপুরি",dish:"Fuchka",dishBn:"ফুচকা",area:"Gulshan",areaBn:"গুলশান",addr:"Road 103, Gate 1, Gulshan Youth Club Ground",price:130,rating:4.5,img:"assets/fuchka3.jpg",since:2012,desc:"Gulshan's premium fuchka cart — 14 large fuchkas a plate with sweet tamarind water and jeera pani. A family business of ~40 years.",descBn:"গুলশানের প্রিমিয়াম ফুচকার দোকান — এক প্লেটে ১৪টি বড় ফুচকা, মিষ্টি তেঁতুলের পানি ও জিরা পানি। প্রায় ৪০ বছরের পারিবারিক ব্যবসা।"},
+ {id:"haji",name:"Haji Biryani",bn:"হাজী বিরিয়ানি",dish:"Biryani",dishBn:"বিরিয়ানি",area:"Old Dhaka",areaBn:"পুরান ঢাকা",addr:"70 Kazi Alauddin Rd, Nazira Bazar",price:260,rating:4.9,img:"assets/biryani.jpg",since:1939,desc:"The legend since 1939 — one goat (chevon) biryani, mustard oil, saffron and cardamom, with borhani. Sells out fast; go before 2 pm.",descBn:"১৯৩৯ সালের কিংবদন্তি — একটাই খাসির বিরিয়ানি, সরিষার তেল, জাফরান ও এলাচ, সাথে বোরহানি। তাড়াতাড়ি শেষ হয়ে যায়; দুপুর ২টার আগে যান।"},
+ {id:"nanna",name:"Nanna Biryani",bn:"নান্না বিরিয়ানি",dish:"Biryani",dishBn:"বিরিয়ানি",area:"Old Dhaka",areaBn:"পুরান ঢাকা",addr:"Nazira Bazar, Old Dhaka",price:220,rating:4.6,img:"assets/biryani2.jpg",since:0,desc:"Old Dhaka classic famous for morog polao (chicken polao) as well as kacchi — rich, oily, unapologetically Dhakai.",descBn:"পুরান ঢাকার ক্লাসিক — মোরগ পোলাও আর কাচ্চির জন্য বিখ্যাত। ঘন, তেলতেলে, খাঁটি ঢাকাই স্বাদ।"},
+ {id:"beauty",name:"Beauty Lacchi & Faluda",bn:"বিউটি লাচ্ছি ও ফালুদা",dish:"Faluda",dishBn:"ফালুদা",area:"Old Dhaka",areaBn:"পুরান ঢাকা",addr:"Johnson Road, Old Dhaka",price:120,rating:4.7,img:"assets/faluda.jpg",since:1922,desc:"Pouring lassi and faluda since 1922 — thick, sweet, ice-cold. The classic cooler after a Nazira Bazar food walk.",descBn:"১৯২২ সাল থেকে লাচ্ছি আর ফালুদা — ঘন, মিষ্টি, বরফ-ঠান্ডা। নাজিরা বাজার ঘুরে ক্লান্ত হলে ক্লাসিক ঠান্ডা পানীয়।"},
+ {id:"chawk-kebab",name:"Chawkbazar Kebab Lane",bn:"চকবাজার কাবাব লেন",dish:"Kebab",dishBn:"কাবাব",area:"Old Dhaka",areaBn:"পুরান ঢাকা",addr:"Chawkbazar, Old Dhaka",price:150,rating:4.6,img:"assets/kebab.jpg",since:0,desc:"Charcoal smoke, seekh kebabs and parathas in the 17th-century market square — Dhaka's most atmospheric evening eat.",descBn:"কয়লার ধোঁয়া, শিক কাবাব আর পরোটা — ১৭শ শতকের বাজারে ঢাকার সবচেয়ে জমজমাট সন্ধ্যার খাবার।"},
+ {id:"sarobar",name:"Rabindra Sarobar Chotpoti",bn:"রবীন্দ্র সরোবর চটপটি",dish:"Chotpoti",dishBn:"চটপটি",area:"Dhanmondi",areaBn:"ধানমন্ডি",addr:"Rabindra Sarobar, Dhanmondi Lake",price:60,rating:4.6,img:"assets/chotpoti.jpg",since:0,desc:"Lakeside chotpoti on the Sarobar steps — warm chickpeas, potato, egg and tamarind, eaten with the Dhanmondi breeze.",descBn:"লেকের ধারে সরোবরের সিঁড়িতে চটপটি — গরম ছোলা, আলু, ডিম আর তেঁতুল, ধানমন্ডির হাওয়া সাথে।"},
+ {id:"tsc",name:"TSC Jhalmuri",bn:"টিএসসি ঝালমুড়ি",dish:"Jhalmuri",dishBn:"ঝালমুড়ি",area:"Shahbagh",areaBn:"শাহবাগ",addr:"TSC, University of Dhaka",price:30,rating:4.7,img:"assets/jhalmuri.jpg",since:0,desc:"The student classic — puffed rice shaken to order with mustard oil, onion, peanuts, chilli and lime in a paper cone.",descBn:"শিক্ষার্থীদের ক্লাসিক — সরিষার তেল, পেঁয়াজ, বাদাম, কাঁচা মরিচ আর লেবু দিয়ে হাতে মাখানো ঝালমুড়ি, কাগজের ঠোঙায়।"},
+ {id:"momo",name:"Salimullah Road Momos",bn:"সালিমুল্লাহ রোড মোমো",dish:"Momo",dishBn:"মোমো",area:"Mohammadpur",areaBn:"মোহাম্মদপুর",addr:"Salimullah Road, Mohammadpur",price:120,rating:4.5,img:"assets/momo.jpg",since:0,desc:"Mohammadpur's momo belt — steamed and fried momos with fiery chutney, plus chicken-corn soup on the same vans.",descBn:"মোহাম্মদপুরের মোমো বেল্ট — ভাপা ও ভাজা মোমো, ঝাল চাটনি সাথে, একই ভ্যানে চিকেন-কর্ন স্যুপও।"},
+ {id:"pitha",name:"Bailey Road Pitha",bn:"বেইলি রোড পিঠা",dish:"Pitha",dishBn:"পিঠা",area:"Bailey Road",areaBn:"বেইলি রোড",addr:"Bailey Road, Dhaka",price:40,rating:4.6,img:"assets/pitha.jpg",since:0,desc:"Winter's sweet stop — patishapta and other rice cakes with jaggery and coconut, fresh off the tawa.",descBn:"শীতের মিষ্টি ঠিকানা — গুড় আর নারকেলের পাটিসাপটা ও অন্যান্য পিঠা, তাওয়া থেকে গরম গরম।"},
+ {id:"jalebi",name:"Chawkbazar Jalebi",bn:"চকবাজার জিলাপি",dish:"Jalebi",dishBn:"জিলাপি",area:"Old Dhaka",areaBn:"পুরান ঢাকা",addr:"Chawkbazar, Old Dhaka",price:80,rating:4.5,img:"assets/jalebi.jpg",since:0,desc:"Syrup-soaked orange spirals glowing under the bulbs — the sweet finish to any Old Dhaka food run, legendary at iftar.",descBn:"রসে ভেজা কমলা জিলাপি — পুরান ঢাকার খাবার শেষে মিষ্টি সমাপ্তি, ইফতারে কিংবদন্তি।"}
+];
+const AREAS=["All","Old Dhaka","Mohammadpur","Dhanmondi","Gulshan","Shahbagh","Bailey Road"];
+const AREA_BN={"All":"সব","Old Dhaka":"পুরান ঢাকা","Mohammadpur":"মোহাম্মদপুর","Dhanmondi":"ধানমন্ডি","Gulshan":"গুলশান","Shahbagh":"শাহবাগ","Bailey Road":"বেইলি রোড"};
+const PRICES=[
+ {id:"all",en:"Any price",bn:"যেকোনো দাম",test:()=>true},
+ {id:"under50",en:"Under ৳50",bn:"৳৫০-এর নিচে",test:p=>p<50},
+ {id:"50-100",en:"৳50–100",bn:"৳৫০–১০০",test:p=>p>=50&&p<=100},
+ {id:"100-200",en:"৳100–200",bn:"৳১০০–২০০",test:p=>p>100&&p<=200},
+ {id:"200plus",en:"৳200+",bn:"৳২০০+",test:p=>p>200}
+];
+const FAV_KEY="sffbd_favs";
+let lang="en";
+let area="All", price="all", favOnly=false, query="";
+let favs=new Set(JSON.parse(localStorage.getItem(FAV_KEY)||"[]"));
+
+const $=s=>document.querySelector(s);
+const grid=$("#grid"), countEl=$("#count"), emptyEl=$("#empty");
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+const mapUrl=s=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+", "+s.addr+", Dhaka, Bangladesh")}`;
+const t=(en,bn)=>lang==="bn"?bn:en;
+
+function renderChips(){
+  $("#area-chips").innerHTML=AREAS.map(a=>`<button class="chip ${a===area?"active":""}" data-area="${a}" type="button">${t(a,AREA_BN[a])}</button>`).join("");
+  $("#price-chips").innerHTML=PRICES.map(p=>`<button class="chip ${p.id===price?"active":""}" data-price="${p.id}" type="button">${t(p.en,p.bn)}</button>`).join("");
+  document.querySelectorAll("#area-chips .chip").forEach(b=>b.onclick=()=>{area=b.dataset.area;render();});
+  document.querySelectorAll("#price-chips .chip").forEach(b=>b.onclick=()=>{price=b.dataset.price;render();});
+}
+function filtered(){
+  const pt=PRICES.find(p=>p.id===price);
+  let list=SPOTS.filter(s=>
+    (area==="All"||s.area===area)&&pt.test(s.price)&&
+    (!favOnly||favs.has(s.id))&&
+    (!query||(s.name+" "+s.bn+" "+s.dish+" "+s.dishBn+" "+s.area+" "+s.areaBn+" "+s.addr).toLowerCase().includes(query))
+  );
+  const sort=$("#sort").value;
+  if(sort==="price-asc")list.sort((a,b)=>a.price-b.price);
+  else if(sort==="price-desc")list.sort((a,b)=>b.price-a.price);
+  else if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>b.rating-a.rating);
+  return list;
+}
+function render(){
+  renderChips();
+  const list=filtered();
+  grid.innerHTML=list.map((s,i)=>`
+   <article class="card" style="animation-delay:${i*60}ms">
+    <div class="photo">
+      <img src="${s.img}" alt="${s.name} — ${s.dish}" loading="lazy" onerror="this.style.display='none'">
+      <span class="dish-badge">${t(s.dish,s.dishBn)}</span>
+      <span class="price-badge">৳${s.price} <span style="font-weight:400;opacity:.8">/ ${t("plate","প্লেট")}</span></span>
+      <button class="fav-btn" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Favourite ${s.name}" type="button">${favs.has(s.id)?"♥":"♡"}</button>
+    </div>
+    <div class="body">
+      <h2>${t(s.name,s.bn)}</h2>
+      <div class="area">${t(s.area,s.areaBn)} • ${s.addr}</div>
+      <div class="rating-row"><span class="stars">${stars(s.rating)}</span><b>${s.rating.toFixed(1)}</b><span>• ${t("loved by locals","স্থানীয়দের প্রিয়")}</span></div>
+      <p class="desc">${t(s.desc,s.descBn)}</p>
+      <div class="meta">${s.since?`🕰️ ${t("Since","চালু")} ${s.since} • `:""}${t("Prices approx.","দাম আনুমানিক।")}</div>
+      <div class="actions">
+        <a class="btn btn-map" href="${mapUrl(s)}" target="_blank" rel="noopener">🗺️ ${t("Open in Maps","ম্যাপে দেখুন")}</a>
+        <a class="btn btn-share" href="${mapUrl(s)}" target="_blank" rel="noopener" onclick="event.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('${s.name}, ${s.addr}, Dhaka');this.textContent='✓ ${t("Copied!","কপি হয়েছে!")}';">⧉ ${t("Copy address","ঠিকানা কপি")}</a>
+      </div>
+    </div>
+   </article>`).join("");
+  countEl.textContent=t(`${list.length} of ${SPOTS.length} spots`,`${SPOTS.length}টির মধ্যে ${list.length}টি`);
+  emptyEl.classList.toggle("show",list.length===0);
+  document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.fav;
+    favs.has(id)?favs.delete(id):favs.add(id);
+    localStorage.setItem(FAV_KEY,JSON.stringify([...favs]));
+    render();
+  });
+}
+function applyLang(){
+  document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=t(el.dataset.en,el.dataset.bn);});
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{el.placeholder=t(el.dataset.enPh,el.dataset.bnPh);});
+  document.querySelectorAll("#sort option").forEach(o=>{o.textContent=t(o.dataset.en,o.dataset.bn);});
+  $("#btn-en").classList.toggle("active",lang==="en");
+  $("#btn-bn").classList.toggle("active",lang==="bn");
+  document.documentElement.lang=lang==="bn"?"bn":"en";
+  render();
+}
+$("#btn-en").onclick=()=>{lang="en";applyLang();};
+$("#btn-bn").onclick=()=>{lang="bn";applyLang();};
+$("#search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render();});
+$("#sort").addEventListener("change",render);
+$("#fav-only").onclick=()=>{favOnly=!favOnly;$("#fav-only").setAttribute("aria-pressed",favOnly);$("#fav-only").classList.toggle("active",favOnly);render();};
+// Shareable state: ?area=Old+Dhaka&price=under50&q=fuchka&fav=haji&lang=bn
+const params=new URLSearchParams(location.search);
+if(params.get("area")&&AREAS.includes(params.get("area")))area=params.get("area");
+if(params.get("price")&&PRICES.some(p=>p.id===params.get("price")))price=params.get("price");
+if(params.get("q")){query=params.get("q").toLowerCase();$("#search").value=params.get("q");}
+if(params.get("lang")==="bn")lang="bn";
+if(params.get("fav")){favs.add(params.get("fav"));localStorage.setItem(FAV_KEY,JSON.stringify([...favs]));}
+applyLang();
+</script>
+</body>
+</html>
