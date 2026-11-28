@@ -6,86 +6,91 @@
 <title>Street Food Finder BD — ঢাকার স্ট্রিট ফুড</title>
 <meta name="description" content="Find Dhaka's most-loved street food — fuchka, chotpoti, biryani, kebab and more. Real spots, real photos, real prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#fff6e9; --paper:#fffdf7; --ink:#2b1a12; --muted:#7a5c4a;
   --chili:#b42318; --chili-dark:#8f1b12; --amber:#f59e0b; --leaf:#2f7d32;
-  --card:#ffffff; --line:#f0dcc0; --shadow:0 10px 30px rgba(120,60,10,.12);
+  --card:#ffffff; --line:#f0dcc0; --line-strong:#e2c49c;
+  --shadow:0 1px 2px rgba(43,26,18,.05);
+  --shadow-hover:0 8px 24px rgba(43,26,18,.08);
+  --ease:cubic-bezier(0.22, 1, 0.36, 1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(600px 300px at 15% -5%,rgba(245,158,11,.20),transparent 60%),
-             radial-gradient(500px 260px at 90% 0%,rgba(180,35,24,.12),transparent 60%);}
-header,main,footer{position:relative;z-index:1}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 4px;flex-wrap:wrap}
-.logo{font-family:"Fraunces",Georgia,serif;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 8px;flex-wrap:wrap}
+.logo{font-family:"Fraunces",Georgia,serif;font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .logo span{color:var(--chili)}
-.logo small{display:block;font-family:"Hind Siliguri",sans-serif;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
-.lang-toggle{display:flex;border:2px solid var(--chili);border-radius:999px;overflow:hidden;background:#fff}
-.lang-toggle button{border:0;background:transparent;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--chili)}
+.logo small{display:block;font-family:"Hind Siliguri",sans-serif;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.lang-toggle{display:flex;border:1px solid var(--chili);border-radius:10px;overflow:hidden;background:#fff}
+.lang-toggle button{border:0;background:transparent;padding:8px 16px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--chili)}
 .lang-toggle button.active{background:var(--chili);color:#fff}
-.hero{padding:22px 0 8px;text-align:center}
-.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:900}
+.hero{padding:24px 0 8px;text-align:center}
+.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(36px,5vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
 .hero h1 em{color:var(--chili);font-style:normal}
-.hero p{color:var(--muted);max-width:640px;margin:10px auto 0;font-size:17px}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(120,60,10,.06)}
-.stat b{color:var(--chili)}
-.controls{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
-  padding:16px;margin:20px 0 8px;display:flex;flex-direction:column;gap:12px;position:sticky;top:10px;z-index:5}
-.search-row{display:flex;gap:10px;flex-wrap:wrap}
-.search-row input[type=search]{flex:1;min-width:220px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
-.search-row input[type=search]:focus{outline:3px solid rgba(245,158,11,.45);border-color:var(--amber)}
-select{padding:11px 12px;border:2px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer}
+.hero p{color:var(--muted);max-width:36rem;margin:12px auto 0;font-size:17px}
+.stats{display:flex;gap:4px 12px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}
+.stat{display:flex;align-items:baseline;gap:4px;font-weight:500;font-size:14px;color:var(--muted)}
+.stat b{color:var(--ink);font-weight:600}
+.controls{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:16px;margin:24px 0 8px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;z-index:5}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input[type=search]{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.search-row input[type=search]:focus{outline:2px solid rgba(245,158,11,.6);outline-offset:0;border-color:var(--amber)}
+select{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
 .chip:hover{border-color:var(--amber)}
 .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip.fav-chip.active{background:var(--chili);border-color:var(--chili)}
-.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .sortbox{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
-.count{font-weight:700;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:18px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
-  animation:pop .45s ease both;transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(120,60,10,.20)}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.photo{position:relative;height:210px;overflow:hidden;background:#f3e2c8}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.card:hover .photo img{transform:scale(1.06)}
-.price-badge{position:absolute;left:12px;bottom:12px;background:rgba(43,26,18,.92);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}
-.dish-badge{position:absolute;right:12px;top:12px;background:var(--amber);color:#2b1a12;padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px}
-.fav-btn{position:absolute;right:12px;bottom:10px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);line-height:1}
+.count{font-weight:600;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+  animation:rise .4s var(--ease) both;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease);display:flex;flex-direction:column}
+.card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-hover)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.photo{position:relative;height:208px;overflow:hidden;background:#f3e2c8}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.price-badge{position:absolute;left:12px;bottom:12px;background:rgba(43,26,18,.92);color:#fff;padding:4px 12px;border-radius:8px;font-weight:600;font-size:14px}
+.dish-badge{position:absolute;right:12px;top:12px;background:var(--amber);color:#2b1a12;padding:4px 12px;border-radius:8px;font-weight:600;font-size:13px}
+.fav-btn{position:absolute;right:12px;bottom:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--chili);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);line-height:1;display:flex;align-items:center;justify-content:center;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .fav-btn[aria-pressed="true"]{background:var(--chili);color:#fff}
-.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h2{font-family:"Fraunces",Georgia,serif;font-size:21px;line-height:1.2}
-.area{color:var(--muted);font-size:14px;font-weight:600}
-.area::before{content:"📍 "}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font-family:"Fraunces",Georgia,serif;font-size:20px;line-height:1.2;font-weight:600}
+.area{display:flex;align-items:flex-start;gap:6px;color:var(--muted);font-size:14px;font-weight:600}
+.area svg{margin-top:2px}
 .rating-row{display:flex;align-items:center;gap:8px;font-size:14px}
 .stars{color:var(--amber);letter-spacing:1px;font-size:16px}
 .rating-row b{font-size:15px}
 .desc{color:#4c3a2e;font-size:15px;flex:1}
-.meta{font-size:13px;color:var(--muted)}
-.actions{display:flex;gap:8px;margin-top:6px}
-.btn{flex:1;text-align:center;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid var(--chili)}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--chili);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .btn-map{background:var(--chili);color:#fff}
 .btn-map:hover{background:var(--chili-dark)}
 .btn-share{background:#fff;color:var(--chili)}
+.btn-share:hover{background:var(--paper)}
+.ic{width:16px;height:16px;flex:none}
+.fav-btn .ic{width:18px;height:18px}
+.stat b,.count,.price-badge,.rating-row b{font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--chili);outline-offset:2px}
 .empty{display:none;text-align:center;padding:48px 16px;color:var(--muted)}
 .empty.show{display:block}
-.empty .big{font-size:44px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:26px}
+.empty .big svg{width:44px;height:44px;color:var(--muted)}
+.empty h2{font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);margin:8px 0}
+footer{padding:32px 0 40px;color:var(--muted);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:32px}
 footer a{color:var(--chili)}
-@media(max-width:560px){.photo{height:190px}.controls{position:static}}
+@media(max-width:560px){.photo{height:192px}.controls{position:static}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <div class="topbar">
-    <div class="logo">Street Food <span>Finder</span> <small>ঢাকা • Dhaka, Bangladesh</small></div>
+    <div class="logo">Street Food <span>Finder</span> <small>ঢাকা · Dhaka, Bangladesh</small></div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button id="btn-en" class="active" type="button">English</button>
       <button id="btn-bn" type="button">বাংলা</button>
@@ -96,9 +101,9 @@ footer a{color:var(--chili)}
     <p data-en="Fuchka carts from 1960, biryani houses from 1939, lakeside chotpoti and late-night kebabs — real spots, real photos, honest prices." data-bn="১৯৬০ সালের ফুচকার দোকান, ১৯৩৯ সালের বিরিয়ানি, লেকের ধারের চটপটি আর রাতের কাবাব — আসল জায়গা, আসল ছবি, সত্যিকারের দাম।">Fuchka carts from 1960, biryani houses from 1939, lakeside chotpoti and late-night kebabs — real spots, real photos, honest prices.</p>
     <div class="stats">
       <span class="stat"><b id="stat-spots">12</b> <span data-en="spots" data-bn="টি জায়গা">spots</span></span>
-      <span class="stat"><b>7</b> <span data-en="areas" data-bn="টি এলাকা">areas</span></span>
-      <span class="stat"><span data-en="From" data-bn="শুরু মাত্র">From</span> <b>৳30</b></span>
-      <span class="stat">★ <b>4.7</b> <span data-en="avg. rating" data-bn="গড় রেটিং">avg. rating</span></span>
+      <span class="stat"><b id="stat-areas">6</b> <span data-en="areas" data-bn="টি এলাকা">areas</span></span>
+      <span class="stat"><span data-en="From" data-bn="শুরু মাত্র">From</span> <b id="stat-min">৳30</b></span>
+      <span class="stat">★ <b id="stat-avg">4.6</b> <span data-en="avg. rating" data-bn="গড় রেটিং">avg. rating</span></span>
     </div>
   </div>
 </header>
@@ -106,7 +111,7 @@ footer a{color:var(--chili)}
 <main class="wrap">
   <section class="controls" aria-label="Filters">
     <div class="search-row">
-      <input type="search" id="search" data-en-ph="Search food or place — try “fuchka”, “biryani”, “Old Dhaka”…" data-bn-ph="খাবার বা জায়গা খুঁজুন — “ফুচকা”, “বিরিয়ানি”, “পুরান ঢাকা”…" placeholder="Search food or place — try “fuchka”, “biryani”, “Old Dhaka”…" aria-label="Search">
+      <input type="search" id="search" data-en-ph="Search food, place or area" data-bn-ph="খাবার, জায়গা বা এলাকা খুঁজুন" placeholder="Search food, place or area" aria-label="Search">
       <select id="sort" aria-label="Sort">
         <option value="rating" data-en="Top rated" data-bn="সেরা রেটিং">Top rated</option>
         <option value="price-asc" data-en="Price: low to high" data-bn="দাম: কম থেকে বেশি">Price: low to high</option>
@@ -118,7 +123,7 @@ footer a{color:var(--chili)}
     <div class="row2">
       <div class="chips" id="price-chips" role="group" aria-label="Price"></div>
       <div class="sortbox">
-        <button class="chip fav-chip" id="fav-only" type="button" aria-pressed="false">♥ <span data-en="Favourites only" data-bn="শুধু প্রিয়">Favourites only</span></button>
+        <button class="chip fav-chip" id="fav-only" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> <span data-en="Favourites only" data-bn="শুধু প্রিয়">Favourites only</span></button>
         <span class="count" id="count"></span>
       </div>
     </div>
@@ -126,8 +131,8 @@ footer a{color:var(--chili)}
 
   <section class="grid" id="grid" aria-live="polite"></section>
   <div class="empty" id="empty">
-    <div class="big">🍽️</div>
-    <h2 data-en="Nothing matched that craving." data-bn="এই খোঁজে কিছু মিলল না।">Nothing matched that craving.</h2>
+    <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+    <h2 data-en="Nothing matched that craving" data-bn="এই খোঁজে কিছু মিলল না">Nothing matched that craving</h2>
     <p data-en="Try a different area, price or search word — or clear the favourites filter." data-bn="অন্য এলাকা, দাম বা শব্দ দিয়ে আবার খুঁজুন — অথবা প্রিয় ফিল্টারটি বন্ধ করুন।">Try a different area, price or search word — or clear the favourites filter.</p>
   </div>
 </main>
@@ -172,6 +177,39 @@ const grid=$("#grid"), countEl=$("#count"), emptyEl=$("#empty");
 const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
 const mapUrl=s=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+", "+s.addr+", Dhaka, Bangladesh")}`;
 const t=(en,bn)=>lang==="bn"?bn:en;
+const svg=(inner,fill)=>`<svg class="ic" viewBox="0 0 24 24" fill="${fill||"none"}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const ICON_PIN=svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
+const ICON_CLOCK=svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>');
+const ICON_MAP=svg('<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>');
+const ICON_COPY=svg('<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>');
+const heartSvg=on=>svg('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',on?"currentColor":"none");
+
+function updateStats(){
+  const areas=new Set(SPOTS.map(s=>s.area)).size;
+  const min=Math.min(...SPOTS.map(s=>s.price));
+  const avg=(SPOTS.reduce((a,s)=>a+s.rating,0)/SPOTS.length).toFixed(1);
+  $("#stat-spots").textContent=SPOTS.length;
+  $("#stat-areas").textContent=areas;
+  $("#stat-min").textContent="৳"+min;
+  $("#stat-avg").textContent=avg;
+}
+function fallbackCopy(text){
+  const ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  let ok=false; try{ok=document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta); return ok;
+}
+function copyAddr(btn,text){
+  const done=()=>{
+    if(!btn.dataset.orig)btn.dataset.orig=btn.innerHTML;
+    btn.textContent=t("Copied!","কপি হয়েছে!");
+    setTimeout(()=>{btn.innerHTML=btn.dataset.orig;},1600);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{if(fallbackCopy(text))done();});
+  }else if(fallbackCopy(text))done();
+}
 
 function renderChips(){
   $("#area-chips").innerHTML=AREAS.map(a=>`<button class="chip ${a===area?"active":""}" data-area="${a}" type="button">${t(a,AREA_BN[a])}</button>`).join("");
@@ -197,22 +235,22 @@ function render(){
   renderChips();
   const list=filtered();
   grid.innerHTML=list.map((s,i)=>`
-   <article class="card" style="animation-delay:${i*60}ms">
+   <article class="card" style="animation-delay:${Math.min(i,5)*50}ms">
     <div class="photo">
       <img src="${s.img}" alt="${s.name} — ${s.dish}" loading="lazy" onerror="this.style.display='none'">
       <span class="dish-badge">${t(s.dish,s.dishBn)}</span>
       <span class="price-badge">৳${s.price} <span style="font-weight:400;opacity:.8">/ ${t("plate","প্লেট")}</span></span>
-      <button class="fav-btn" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Favourite ${s.name}" type="button">${favs.has(s.id)?"♥":"♡"}</button>
+      <button class="fav-btn" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Favourite ${s.name}" type="button">${heartSvg(favs.has(s.id))}</button>
     </div>
     <div class="body">
       <h2>${t(s.name,s.bn)}</h2>
-      <div class="area">${t(s.area,s.areaBn)} • ${s.addr}</div>
-      <div class="rating-row"><span class="stars">${stars(s.rating)}</span><b>${s.rating.toFixed(1)}</b><span>• ${t("loved by locals","স্থানীয়দের প্রিয়")}</span></div>
+      <div class="area">${ICON_PIN}<span>${t(s.area,s.areaBn)} • ${s.addr}</span></div>
+      <div class="rating-row"><span class="stars">${stars(s.rating)}</span><b>${s.rating.toFixed(1)}</b></div>
       <p class="desc">${t(s.desc,s.descBn)}</p>
-      <div class="meta">${s.since?`🕰️ ${t("Since","চালু")} ${s.since} • `:""}${t("Prices approx.","দাম আনুমানিক।")}</div>
+      <div class="meta">${s.since?`${ICON_CLOCK}<span>${t("Since","চালু")} ${s.since}</span><span aria-hidden="true">•</span>`:""}<span>${t("Prices approx","দাম আনুমানিক")}</span></div>
       <div class="actions">
-        <a class="btn btn-map" href="${mapUrl(s)}" target="_blank" rel="noopener">🗺️ ${t("Open in Maps","ম্যাপে দেখুন")}</a>
-        <a class="btn btn-share" href="${mapUrl(s)}" target="_blank" rel="noopener" onclick="event.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('${s.name}, ${s.addr}, Dhaka');this.textContent='✓ ${t("Copied!","কপি হয়েছে!")}';">⧉ ${t("Copy address","ঠিকানা কপি")}</a>
+        <a class="btn btn-map" href="${mapUrl(s)}" target="_blank" rel="noopener">${ICON_MAP} ${t("Open in Maps","ম্যাপে দেখুন")}</a>
+        <a class="btn btn-share" href="${mapUrl(s)}" target="_blank" rel="noopener" onclick="event.preventDefault();copyAddr(this,'${s.name}, ${s.addr}, Dhaka')">${ICON_COPY} ${t("Copy address","ঠিকানা কপি")}</a>
       </div>
     </div>
    </article>`).join("");
@@ -245,7 +283,8 @@ if(params.get("area")&&AREAS.includes(params.get("area")))area=params.get("area"
 if(params.get("price")&&PRICES.some(p=>p.id===params.get("price")))price=params.get("price");
 if(params.get("q")){query=params.get("q").toLowerCase();$("#search").value=params.get("q");}
 if(params.get("lang")==="bn")lang="bn";
-if(params.get("fav")){favs.add(params.get("fav"));localStorage.setItem(FAV_KEY,JSON.stringify([...favs]));}
+if(params.get("fav")&&SPOTS.some(s=>s.id===params.get("fav"))){favs.add(params.get("fav"));localStorage.setItem(FAV_KEY,JSON.stringify([...favs]));}
+updateStats();
 applyLang();
 </script>
 </body>
