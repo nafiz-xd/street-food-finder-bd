@@ -19,34 +19,35 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 8px;flex-wrap:wrap}
-.logo{font-family:"Fraunces",Georgia,serif;font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 4px;flex-wrap:wrap}
+.logo{font-family:"Fraunces",Georgia,serif;font-size:clamp(22px,4vw,32px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .logo span{color:var(--chili)}
 .logo small{display:block;font-family:"Hind Siliguri",sans-serif;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
 .lang-toggle{display:flex;border:1px solid var(--chili);border-radius:10px;overflow:hidden;background:#fff}
-.lang-toggle button{border:0;background:transparent;padding:8px 16px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--chili)}
+.lang-toggle button{border:0;background:transparent;padding:6px 10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--chili)}
 .lang-toggle button.active{background:var(--chili);color:#fff}
-.hero{padding:24px 0 8px;text-align:center}
-.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(36px,5vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.hero{padding:12px 0 4px;text-align:center}
+.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(28px,5vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
 .hero h1 em{color:var(--chili);font-style:normal}
-.hero p{color:var(--muted);max-width:36rem;margin:12px auto 0;font-size:17px}
-.stats{display:flex;gap:4px 12px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}
-.stat{display:flex;align-items:baseline;gap:4px;font-weight:500;font-size:14px;color:var(--muted)}
+.hero p{color:var(--muted);max-width:36rem;margin:8px auto 0;font-size:15px}
+.stats{display:flex;gap:4px 10px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
+.stat{display:flex;align-items:baseline;gap:4px;font-weight:500;font-size:13px;color:var(--muted)}
 .stat b{color:var(--ink);font-weight:600}
 .controls{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-  padding:16px;margin:24px 0 8px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;z-index:5}
+  padding:12px;margin:16px 0 8px;display:flex;flex-direction:column;gap:8px;position:sticky;top:12px;z-index:5}
 .search-row{display:flex;gap:8px;flex-wrap:wrap}
-.search-row input[type=search]{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.search-row input[type=search]{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
 .search-row input[type=search]:focus{outline:2px solid rgba(245,158,11,.6);outline-offset:0;border-color:var(--amber)}
-select{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer}
-.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
+select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;flex:none;font-family:inherit;color:var(--ink);-webkit-appearance:none;appearance:none;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
 .chip:hover{border-color:var(--amber)}
 .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip.fav-chip.active{background:var(--chili);border-color:var(--chili)}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.sortbox{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
-.count{font-weight:600;color:var(--muted);font-size:14px}
+.sortbox{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.count{font-weight:600;color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:16px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
   animation:rise .4s var(--ease) both;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease);display:flex;flex-direction:column}
@@ -83,7 +84,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .empty h2{font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);margin:8px 0}
 footer{padding:32px 0 40px;color:var(--muted);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:32px}
 footer a{color:var(--chili)}
-@media(max-width:560px){.photo{height:192px}.controls{position:static}}
+@media(max-width:560px){.photo{height:192px}.controls{position:static}.row2{flex-direction:column;align-items:flex-start}.row2 .chips{width:100%}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
@@ -98,7 +99,7 @@ footer a{color:var(--chili)}
   </div>
   <div class="hero">
     <h1 data-en="Dhaka's best street food, <em>on one plate.</em>" data-bn="ঢাকার সেরা স্ট্রিট ফুড, <em>এক প্লেটে।</em>">Dhaka's best street food, <em>on one plate.</em></h1>
-    <p data-en="Fuchka carts from 1960, biryani houses from 1939, lakeside chotpoti and late-night kebabs — real spots, real photos, honest prices." data-bn="১৯৬০ সালের ফুচকার দোকান, ১৯৩৯ সালের বিরিয়ানি, লেকের ধারের চটপটি আর রাতের কাবাব — আসল জায়গা, আসল ছবি, সত্যিকারের দাম।">Fuchka carts from 1960, biryani houses from 1939, lakeside chotpoti and late-night kebabs — real spots, real photos, honest prices.</p>
+    <p data-en="Real spots, real photos, honest prices." data-bn="আসল জায়গা, আসল ছবি, সত্যিকারের দাম।">Real spots, real photos, honest prices.</p>
     <div class="stats">
       <span class="stat"><b id="stat-spots">12</b> <span data-en="spots" data-bn="টি জায়গা">spots</span></span>
       <span class="stat"><b id="stat-areas">6</b> <span data-en="areas" data-bn="টি এলাকা">areas</span></span>
